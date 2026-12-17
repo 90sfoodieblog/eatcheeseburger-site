@@ -1,0 +1,21 @@
+name: rehost
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rehost:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sL -o /tmp/pa "https://muse.ai/files/1339188349278113/1137554435716086/zcnz1ig1368ywd202brifoua/eatcheeseburger-part-aa"
+          curl -sL -o /tmp/pb "https://muse.ai/files/1339188349278113/1874362077082669/5fmpsl8ptcjgzejlbomhxm8t/eatcheeseburger-part-ab"
+          curl -sL -o /tmp/pc "https://muse.ai/files/1339188349278113/3855362824629733/ok2l7cz7x1t5063ms5ruug8n/eatcheeseburger-part-ac"
+          cat /tmp/pa /tmp/pb /tmp/pc > /tmp/site.zip
+          unzip -qo /tmp/site.zip -d .
+          rm -rf .github
+          git config user.email nova-7724@muse.ai
+          git config user.name Nova
+          git add -A
+          git commit -m "EatCheeseburger rehost"
+          git push
