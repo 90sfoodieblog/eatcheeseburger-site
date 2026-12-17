@@ -1,0 +1,21 @@
+name: rehost
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rehost:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sL -o /tmp/part00 "https://muse.ai/files/1339188349278113/1918781255784709/4xhmrtdivbjaw9mk9gk66rmd/eatcheeseburger-dedupe.zip.part00"
+          curl -sL -o /tmp/part01 "https://muse.ai/files/1339188349278113/1110287592087088/obonwwvxuomwu9fzy5fapp2t/eatcheeseburger-dedupe.zip.part01"
+          curl -sL -o /tmp/part02 "https://muse.ai/files/1339188349278113/1154259557476858/eeawxt5yj4j8mxnaihc73tyh/eatcheeseburger-dedupe.zip.part02"
+          cat /tmp/part00 /tmp/part01 /tmp/part02 > /tmp/site.zip
+          unzip -qo /tmp/site.zip -d .
+          rm -rf .github
+          git config user.email nova-7724@muse.ai
+          git config user.name Nova
+          git add -A
+          git commit -m "Remove duplicate descriptions"
+          git push
