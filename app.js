@@ -324,8 +324,7 @@
      preview-bundle router also keys on; all visible copy says cart. */
   var CART_KEY = 'eatcheeseburger-cart-v1';
   var STASH_KEY = 'eatcheeseburger-stash-v1';
-  var SHIP_FLAT = 395, FREE_SHIP = 5000;
-  var MIN_ORDER = 2500;  /* cents — mirror build.py SHIP_FLAT_CENTS / FREE_SHIP_CENTS */
+  var SHIP_FLAT = 395, FREE_SHIP = 5000;  /* cents — mirror build.py SHIP_FLAT_CENTS / FREE_SHIP_CENTS */
   var drawer = one('#yr-stash');
   var cartBtn = one('[data-yr-stash-open]');
   var cart = {};
@@ -410,15 +409,9 @@
     var elTot = one('[data-yr-cart-total]'); if(elTot) elTot.textContent = money(sub + ship);
     var hint = one('[data-yr-cart-shiphint]');
     if(hint){
-      if(sub > 0 && sub < MIN_ORDER) hint.textContent = 'Add ' + money(MIN_ORDER - sub) + ' more to reach the $25 minimum order';
-      else       if(sub > 0 && ship === 0) hint.textContent = '\u2713 You\u2019ve unlocked free shipping';
+      if(sub > 0 && ship === 0) hint.textContent = '\u2713 You\u2019ve unlocked free shipping';
       else if(sub > 0) hint.textContent = 'Add ' + money(FREE_SHIP - sub) + ' more for free shipping';
       else hint.textContent = '';
-    }
-    var pf = one('[data-yr-paypal-form]');
-    if(pf){
-      var pbtn = pf.querySelector('button, input[type="submit"]');
-      if(pbtn) pbtn.disabled = (sub < MIN_ORDER);
     }
   }
   function openCart(){
@@ -494,13 +487,7 @@
      below must match build.py's FORMSUBMIT_URL; the gates assert it. */
   var ppForm = one('[data-yr-paypal-form]');
   if(ppForm){
-    ppForm.addEventListener('submit', function(e){
-      if(subtotalCents() < MIN_ORDER){
-        e.preventDefault();
-        var mh = one('[data-yr-cart-shiphint]');
-        if(mh) mh.textContent = 'Add ' + money(MIN_ORDER - subtotalCents()) + ' more to reach the $25 minimum order';
-        return;
-      }
+    ppForm.addEventListener('submit', function(){
       var fields = ppForm.querySelector('[data-yr-paypal-fields]');
       var sub = subtotalCents(), ship = shippingCents(sub);
       var lines = [];
