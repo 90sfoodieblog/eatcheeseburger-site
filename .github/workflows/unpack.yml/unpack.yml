@@ -1,0 +1,26 @@
+name: unpack
+on:
+  push:
+    paths:
+      - 'eatcheeseburger-b2.zip'
+  workflow_dispatch:
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and sync site
+        run: |
+          set -e
+          mkdir -p /tmp/site
+          for z in eatcheeseburger-a.zip eatcheeseburger-b1.zip eatcheeseburger-b2.zip; do unzip -oq "$z" -d /tmp/site; done
+          rsync -a --delete --exclude='.git' --exclude='.github' --exclude='eatcheeseburger-*.zip' /tmp/site/dist/ ./
+          rm -f eatcheeseburger-a.zip eatcheeseburger-b1.zip eatcheeseburger-b2.zip
+          rm -rf .github/workflows/unpack.yml
+          git config user.name "nova-deploy"
+          git config user.email "nova-7724@muse.ai"
+          git add -A
+          git commit -m "EatCheeseburger fix pass 2026-12-18"
+          git push
